@@ -1,0 +1,17 @@
+[project]
+name = "crates"
+version = "0.1.0"
+description = "Automatically organize your Spotify library into playlists."
+authors = [{ name = "Mwaniki Kiguta" }]
+requires-python = ">=3.11"
+
+dependencies = [
+  "spotipy",
+  "python-dotenv",
+  "pyyaml",
+  "rich",
+  "typer"
+]
+
+[project.scripts]
+crates = "crates.cli:app"
