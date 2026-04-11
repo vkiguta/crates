@@ -12,3 +12,12 @@ def dry_run():
 
 if __name__ == "__main__":
     app()
+
+from crates.fetch import get_liked_tracks
+
+@app.command()
+def fetch():
+    tracks = get_liked_tracks(limit=10)
+
+    for t in tracks:
+        print(f"{t['artist']} - {t['name']}")
