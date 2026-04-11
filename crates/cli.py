@@ -13,11 +13,14 @@ def dry_run():
 if __name__ == "__main__":
     app()
 
-from crates.fetch import get_liked_tracks
+from crates.fetch import get_liked_tracks, enrich_with_audio_features
+from crates.categorize import categorize
 
 @app.command()
-def fetch():
-    tracks = get_liked_tracks(limit=10)
+def categorize_cmd():
+    tracks = get_liked_tracks(limit=20)
+    tracks = enrich_with_audio_features(tracks)
 
     for t in tracks:
-        print(f"{t['artist']} - {t['name']}")
+        category = categorize(t)
+        print(f"{t['artist']} - {t['name']} → {category}")

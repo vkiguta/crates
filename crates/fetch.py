@@ -27,3 +27,21 @@ def get_liked_tracks(limit=None):
             break
 
     return tracks
+
+def enrich_with_audio_features(tracks):
+    sp = get_spotify()
+
+    ids = [t["id"] for t in tracks if t["id"]]
+    features = sp.audio_features(ids)
+
+    for track, feature in zip(tracks, features):
+        if feature:
+            track["energy"] = feature["energy"]
+            track["valence"] = feature["valence"]
+            track["danceability"] = feature["danceability"]
+        else:
+            track["energy"] = None
+            track["valence"] = None
+            track["danceability"] = None
+
+    return tracks
